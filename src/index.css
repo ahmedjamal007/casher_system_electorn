@@ -1,0 +1,16 @@
+html {
+  direction: rtl;
+}
+
+body {
+  margin: 0;
+  background: #f7f4ef;
+  color: #17211c;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: Consolas, "Courier New", monospace;
+}

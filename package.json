@@ -1,0 +1,114 @@
+{
+  "name": "restaurant-pos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Restaurant cashier POS desktop application for Windows",
+  "author": "Restaurant POS",
+  "main": "electron/main.js",
+  "homepage": "./",
+  "dependencies": {
+    "receiptline": "^4.0.2",
+    "sharp": "^0.35.2",
+    "sql.js": "^1.13.0"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.1",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@testing-library/user-event": "^13.5.0",
+    "concurrently": "^10.0.3",
+    "electron": "22.3.27",
+    "electron-builder": "24.13.3",
+    "lucide-react": "^1.21.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-router-dom": "6.28.0",
+    "react-scripts": "5.0.1",
+    "recharts": "^2.15.0",
+    "wait-on": "^9.0.10",
+    "web-vitals": "^2.1.4"
+  },
+  "scripts": {
+    "start": "react-scripts start",
+    "electron": "electron .",
+    "dev": "concurrently \"npm start\" \"wait-on http://localhost:3000 && electron .\"",
+    "build": "react-scripts build",
+    "predist": "npm run build",
+    "dist": "electron-builder --win --x64",
+    "dist:win32": "electron-builder --win --ia32",
+    "dist:all": "electron-builder --win --x64 --ia32",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject"
+  },
+  "build": {
+    "extends": null,
+    "appId": "com.restaurant.cashier.pos",
+    "productName": "Restaurant Cashier POS",
+    "copyright": "Copyright © 2026 Restaurant POS",
+    "extraMetadata": {
+      "main": "electron/main.js"
+    },
+    "directories": {
+      "output": "release",
+      "buildResources": "public"
+    },
+    "files": [
+      "build/**/*",
+      "electron/**/*",
+      "src/printing/**/*",
+      "node_modules/receiptline/**/*",
+      "node_modules/sharp/**/*",
+      "node_modules/sql.js/dist/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "asarUnpack": [
+      "**/node_modules/sql.js/dist/sql-wasm.wasm",
+      "**/node_modules/sharp/**/*"
+    ],
+    "win": {
+      "signAndEditExecutable": false,
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "${productName}-Setup-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "allowElevation": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Restaurant Cashier POS",
+      "installerLanguages": [
+        "en_US",
+        "ar_SA"
+      ],
+      "language": "1033",
+      "deleteAppDataOnUninstall": false
+    }
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app",
+      "react-app/jest"
+    ]
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  }
+}
